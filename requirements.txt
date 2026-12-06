@@ -1,0 +1,13 @@
+passlib[bcrypt]
+python-multipart
+pymongo
+python-dotenv
+pydantic-ai
+groq
+fastapi
+uvicorn
+jinja2
+nest-asyncio
+logfire
+logfire[fastapi]
+pydantic-ai-slim[tavily]
