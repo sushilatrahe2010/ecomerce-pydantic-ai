@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 from ..models import CartItem
-from ..database import cart_collections
+from ..database import cart_collection
 
 router = APIRouter(prefix="/cart",tags=["Cart"])
 

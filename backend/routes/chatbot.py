@@ -10,7 +10,7 @@ and returns matching products.
 
 """
 
-from fastapi import APIRouter,body
+from fastapi import APIRouter,Body
 from backend.database import products_collection
 from pydentic_ai import Agent,RunContext
 from pydantic import BaseModel
