@@ -1,9 +1,7 @@
 """
-
-Product Management routes including addition, retrieval, updating and deletion
-
+Product management routes including addition, retrieval, updating, and deletion.
 """
-from fastAPI import APIRouter, Uploadfile, File, Form, HttpException
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from ..models import Product
 from ..database import products_collection
 import base64
@@ -17,24 +15,22 @@ async def add_product(
     description: str = Form(...),
     price: int = Form(...),
     category: str = Form(...),
-    size: str = Form("M,L")
+    size: str = Form("M,L"),
     color: str = Form("Black"),
-    image: Uploadfile = File(...)
+    image: UploadFile = File(...),
 ):
-
     """
     Add a new product to the store with an image upload.
     The image is stored as base64 string in MongoDB.
     """
-
-    # read image and convert to base64
+    # Read image file and convert to Base64
     image_data = await image.read()
     base64_image = base64.b64encode(image_data).decode("utf-8")
 
     # Determine content type
     content_type = image.content_type or "image/jpeg"
 
-    # create product document and insert into database
+    # Create product document and insert into database
     product = {
         "name": name,
         "description": description,
@@ -43,21 +39,21 @@ async def add_product(
         "size": size.split(","),
         "color": color.split(","),
         "image_data": base64_image,
-        "image_content_type": content_type
+        "image_content_type": content_type,
     }
-
     products_collection.insert_one(product)
-    return {"message":"Product added sucessfully"}
+    return {"message": "Product added successfully"}
+
 
 @router.get("")
-def get_products(category:str = "", min_price: int = None, max_price:int = None ):
+def get_products(category: str = "", min_price: int = None, max_price: int = None):
     """
-    Get products with optional category, min_price and max_price filter
+    Get products with optional category, min_price, and max_price filters.
     """
     products = []
-    query = {"category": {"$regex":f"^{category}$", "$options": "i" }} if category else {}
+    query = {"category": {"$regex": f"^{category}$", "$options": "i"}} if category else {}
 
-    # Apply price filter range 
+    # Apply price range filter
     if min_price is not None or max_price is not None:
         price_query = {}
         if min_price is not None:
@@ -66,32 +62,40 @@ def get_products(category:str = "", min_price: int = None, max_price:int = None 
             price_query["$lte"] = max_price
         query["price"] = price_query
 
-    for product in products_collection.find("query"):
+    for product in products_collection.find(query):
         product["id"] = str(product["_id"])
-        product.pop("_id",None)
+        product.pop("_id", None)
 
-    # Add default fields for frontend compatibility
-    if "inStock" not in product:
-        product["inStock"] = True
-    if "rating" not in product:
-        product["rating"] = 4.5
-    if "review" not in product:
-        product["review"] = 0
+        # Add default fields for frontend compatibility
+        if "inStock" not in product:
+            product["inStock"] = True
+        if "rating" not in product:
+            product["rating"] = 4.5
+        if "reviews" not in product:
+            product["reviews"] = 0
 
-    # If the product already has plain image URL, use it directly
-    if "image" in product and product["image"] and not isinstance(product["image"])
-        if product["image"].startswith("http"):
-            pass # already a valid url keep it as it is
-        elif "image_data" in product and "image_content_type" in product:   
-            # convert base image to data url to display in frontend
+        # If the product already has a plain image URL, use it directly
+        if "image" in product and product["image"] and not isinstance(product["image"], str) is False:
+            if product["image"].startswith("http"):
+                pass  # Already a valid URL, keep it as-is
+            elif "image_data" in product and "image_content_type" in product:
+                # Convert base64 image to data URL for frontend display
+                product["image"] = (
+                    f"data:{product['image_content_type']};base64,{product['image_data']}"
+                )
+        elif "image_data" in product and "image_content_type" in product:
+            # Convert base64 image to data URL for frontend display
             product["image"] = (
                 f"data:{product['image_content_type']};base64,{product['image_data']}"
             )
-        # Always cleanup raw binary fields from response
-        product.pop("image_data",None)
+
+        # Always clean up raw binary fields from response
+        product.pop("image_data", None)
         product.pop("image_content_type", None)
+
         products.append(product)
     return products
+
 
 @router.delete("")
 def delete_all_products():
@@ -187,6 +191,8 @@ def add_multiple_products(products_list: list[Product]):
     product_list = [product.model_dump() if hasattr(product, "model_dump") else product.dict() for product in products_list]
     products_collection.insert_many(product_list)
     return {"message": "Multiple products added successfully"}
+
+
 
 @router.delete("/{id}")
 def delete_product(id: str):
