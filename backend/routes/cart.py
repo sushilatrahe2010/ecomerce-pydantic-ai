@@ -1,6 +1,6 @@
 """ Shopping cart routes for adding and retriving products"""
 
-from fastAPI import APIRouter
+from fastapi import APIRouter
 from ..models import CartItem
 from ..database import cart_collections
 

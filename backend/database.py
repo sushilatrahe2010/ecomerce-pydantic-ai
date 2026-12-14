@@ -19,7 +19,7 @@ db = client["ecommerce_db"]
 
 users_collection = db["users"]
 products_collection = db["products"]
-orders_collection = db["orders"]
+order_collection = db["orders"]
 cart_collection = db["cart"]
 
 
