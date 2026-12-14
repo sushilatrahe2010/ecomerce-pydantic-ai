@@ -12,9 +12,9 @@ and returns matching products.
 
 from fastapi import APIRouter,Body
 from backend.database import products_collection
-from pydentic_ai import Agent,RunContext
+from pydantic_ai import Agent,RunContext
 from pydantic import BaseModel
-from typing import list, Optional ,dict, any
+from typing import List, Optional ,Dict, Any
 from dotenv import load_dotenv
 
 load_dotenv()

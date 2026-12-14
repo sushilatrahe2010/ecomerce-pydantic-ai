@@ -10,12 +10,12 @@ app = FastAPI()
 # configure logfire for observability
 logfire.configure(send_to_logfire='if-toke-present')
 logfire.instrument_fastapi(app)
-logfire.instrument_pydentic()
+logfire.instrument_pydantic()
 
 # create upload folder to upload images
 UPLOAD_FOLDER = 'uploads'
 if not os.path.exists(UPLOAD_FOLDER):
-    os.mkdirs(UPLOAD_FOLDER)
+    os.mkdir(UPLOAD_FOLDER)
 
 app.include_router(products.router)
 app.include_router(orders.router)
