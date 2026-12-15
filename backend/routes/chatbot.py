@@ -147,8 +147,26 @@ async def chat_bot(data: dict = Body(...)):
             "data": None,
         }
 
+    except ModelHTTPError as e:
+        logfire.exception("Groq API HTTP Error", status_code=e.status_code, model=e.model_name)
+        debug_msg = f"[Groq HTTP {e.status_code}] Model '{e.model_name}' failed: {e.body}"
+
+    except (UnexpectedModelBehavior, UsageLimitExceeded) as e:
+        logfire.exception("Pydantic AI Agent Behavior Error")
+        debug_msg = f"[Agent Error] {type(e).__name__}: {e}"
+
+    except PyMongoError as e:
+        logfire.exception("MongoDB Tool Error")
+        debug_msg = f"[Database Error] {type(e).__name__}: {e}"
+
     except Exception as e:
-        print(f"[Chatbot Error] {e}")
+        logfire.exception("Unexpected Chatbot Error")
+        traceback.print_exc()
+        debug_msg = f"[Server Error] {type(e).__name__}: {e}"
+
+    print(f"[Chatbot Error] {debug_msg}")
+
+    except Exception as e:
         return {
             "type": "text",
             "message": "Sorry, I ran into an issue. Please try again or contact customer care at 546464434.",
