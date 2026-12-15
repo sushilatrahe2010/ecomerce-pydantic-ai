@@ -165,10 +165,8 @@ async def chat_bot(data: dict = Body(...)):
         debug_msg = f"[Server Error] {type(e).__name__}: {e}"
 
     print(f"[Chatbot Error] {debug_msg}")
-
-    except Exception as e:
-        return {
-            "type": "text",
-            "message": "Sorry, I ran into an issue. Please try again or contact customer care at 546464434.",
-            "data": None,
-        }
+    return {
+        "type": "text",
+        "message": debug_msg if DEBUG_MODE else "Sorry, I ran into an issue. Please try again or contact customer care at 546464434.",
+        "data": None,
+    }
