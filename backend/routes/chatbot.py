@@ -43,7 +43,7 @@ class StoreDeps(BaseModel):
 
 
 agent = Agent(
-    "groq:qwen/qwen3-32b",
+    "groq:llama-3.3-70b-versatile",
     deps_type=StoreDeps, ## they way it will output
     system_prompt=(
         "You are a friendly shopping assistant for ClothStore — an online clothing store. "
