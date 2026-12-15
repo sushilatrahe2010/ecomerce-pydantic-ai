@@ -16,6 +16,8 @@ from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from pydantic_ai.exceptions import ModelHTTPError
 from pymongo.errors import PyMongoError
+import logfire
+
 
 from dotenv import load_dotenv
 
