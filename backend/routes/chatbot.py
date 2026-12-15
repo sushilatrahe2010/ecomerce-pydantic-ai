@@ -8,7 +8,8 @@ How it works:
 - The endpoint figures out which type of response to send to the frontend.
 """
 
-
+import os
+import traceback
 from fastapi import APIRouter, Body
 from backend.database import products_collection
 from pydantic_ai import Agent, RunContext
