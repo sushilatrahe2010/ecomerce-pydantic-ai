@@ -14,6 +14,9 @@ from backend.database import products_collection
 from pydantic_ai import Agent, RunContext
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
+from pydantic_ai.exceptions import ModelHTTPError
+from pymongo.errors import PyMongoError
+
 from dotenv import load_dotenv
 
 load_dotenv()
