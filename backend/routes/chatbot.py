@@ -22,6 +22,7 @@ import logfire
 from dotenv import load_dotenv
 
 load_dotenv()
+DEBUG_MODE = os.getenv("DEBUG", "true").lower() == "true
 
 router = APIRouter(prefix="/chat", tags=["Chatbot"])
 
