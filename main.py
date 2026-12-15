@@ -8,7 +8,7 @@ import logfire
 app = FastAPI()
 
 # configure logfire for observability
-logfire.configure(send_to_logfire='if-toke-present')
+logfire.configure(send_to_logfire='if-token-present')
 logfire.instrument_fastapi(app)
 logfire.instrument_pydantic()
 

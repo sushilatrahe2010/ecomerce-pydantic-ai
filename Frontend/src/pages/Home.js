@@ -156,7 +156,12 @@ async function handleChatSend() {
       message: data.message
     }];
   } catch (err) {
-    console.error(err);
+    console.error('Failed to send chat message:', err);
+    state.chatMessages = [...state.chatMessages, {
+      sender: 'bot',
+      type: 'text',
+      message: 'Sorry, I could not reach the assistant. Please try again.'
+    }];
   } finally {
     state.chatLoading = false;
     state.chatInput = '';

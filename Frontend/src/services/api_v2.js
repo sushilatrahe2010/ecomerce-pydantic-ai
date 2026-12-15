@@ -75,6 +75,9 @@ export async function sendChatMessage(message) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message }),
   });
+  if (!res.ok) {
+    throw new Error(`Chat request failed (${res.status})`);
+  }
   return await res.json();
 }
 
